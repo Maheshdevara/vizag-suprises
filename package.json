@@ -1,0 +1,17 @@
+{
+  "name": "vizag-suprises",
+  "version": "1.0.0",
+  "description": "Vizag Surprises \u2014 Interactive Birthday Celebration Demo Experience for Your Name",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

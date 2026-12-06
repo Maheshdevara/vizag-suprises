@@ -1,0 +1,151 @@
+/* ========================================================
+   GLOBAL FULLSCREEN & MOBILE ADAPTIVE VIEWPORT STYLES
+   Vizag Surprises Birthday Demo
+   ======================================================== */
+
+:root {
+  --fs-gold: #ffd700;
+  --fs-gold-warm: #f5af2d;
+  --fs-gold-bright: #ffea79;
+}
+
+/* Floating Full Screen Button (PC & Phone) */
+.global-fs-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(18px, env(safe-area-inset-left));
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  background: rgba(14, 14, 20, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.2px solid rgba(255, 215, 0, 0.55);
+  color: var(--fs-gold-bright);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), 0 0 16px rgba(255, 215, 0, 0.3);
+  transition: opacity 0.3s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.global-fs-btn:hover {
+  background: rgba(255, 215, 0, 0.25);
+  border-color: var(--fs-gold);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.7);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.global-fs-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 215, 0, 0.4);
+}
+
+.global-fs-btn .fs-icon {
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-block;
+}
+
+/* ========================================================
+   ONCE FULLSCREEN IS ACTIVATED, HIDE THE BUTTON
+   COMPLETELY SO IT NEVER ASKS OR DISTRACTS AGAIN!
+   ======================================================== */
+:fullscreen .global-fs-btn,
+:-webkit-full-screen .global-fs-btn,
+:-moz-full-screen .global-fs-btn,
+:-ms-fullscreen .global-fs-btn,
+.global-fs-btn.is-fullscreen,
+body.is-in-fullscreen .global-fs-btn {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ========================================================
+   IPHONE FULLSCREEN HELPER TOAST
+   ======================================================== */
+.iphone-fullscreen-tip {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100000;
+  width: min(92vw, 420px);
+  padding: 10px 16px;
+  border-radius: 50px;
+  background: rgba(18, 16, 22, 0.94);
+  border: 1.2px solid rgba(255, 215, 0, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffea79;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 215, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  animation: fadeInDownTip 0.4s ease;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+@keyframes fadeInDownTip {
+  from { opacity: 0; transform: translate(-50%, -15px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.iphone-fullscreen-tip strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.iphone-tip-close {
+  background: none;
+  border: none;
+  color: #ffd700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* Ensure modern safe-area support for any iPhone model (Notch & Dynamic Island) */
+html, body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+}
+
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  box-sizing: border-box;
+}
+
+/* Mobile Responsiveness for Fullscreen Toggle Pill */
+@media (max-width: 600px) {
+  .global-fs-btn {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
+    padding: 6px 13px;
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+  .global-fs-btn .fs-icon {
+    font-size: 0.9rem;
+  }
+}
