@@ -2,6 +2,10 @@
 
 A luxury, multi-page interactive birthday surprise demo experience customizable for **Your Name**.
 
+## Live Links
+- **Live Vercel URL**: https://vizag-suprises-kg3s.vercel.app/
+- **GitHub Repository**: https://github.com/Maheshdevara/vizag-suprises
+
 ## Demo Credentials
 - **Demo Passcode**: `12:34`
 - **Recipient Name**: `Your Name`

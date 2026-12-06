@@ -1,7 +1,12 @@
 {
   "name": "vizag-suprises",
   "version": "1.0.0",
-  "description": "Vizag Surprises \u2014 Interactive Birthday Celebration Demo Experience for Your Name",
+  "description": "Vizag Surprises — Interactive Birthday Celebration Demo Experience for Your Name",
+  "homepage": "https://vizag-suprises-kg3s.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Maheshdevara/vizag-suprises.git"
+  },
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
