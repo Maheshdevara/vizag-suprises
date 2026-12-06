@@ -9,7 +9,7 @@ A luxury, multi-page interactive birthday surprise demo experience customizable 
 ## Demo Credentials
 - **Demo Passcode**: `12:34`
 - **Recipient Name**: `Your Name`
-- **Gallery**: 11 Demo Photo Placeholders (`images/memory_1.jpg` – `images/memory_11.jpg`) + Hero Demo Portrait (`images/demo_photo.jpg`)
+- **Gallery**: 8 Demo Gallery Photos (`images/memory_1.jpg` – `images/memory_8.jpg`) + Hero Demo Portrait (`images/demo_photo.jpg`)
 - **Keepsake Letter**: Customizable Demo Letter on Page 5 after blowing out the 3D cake candles.
 
 ## Pages
